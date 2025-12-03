@@ -46,7 +46,7 @@ class DbModel extends Model {
         foreach ($rows as $row) {
             foreach ($row as $key => $val) {
                 $values[] = $val;
-    }
+            }
         }
         return $values;
     }
@@ -68,11 +68,14 @@ class DbModel extends Model {
      * @param int $limit le nombre de lignes requêtées
      * @return array les données d'une table
      */
-    public function getData($table, $limit) {
-        if ($limit == -1) {
-            $query = $this->db->query('SELECT * FROM ' . $table);
+    public function getData($table, $limit, $filter = null) {
+        $select = 'SELECT * FROM ' . $table;
+        if ($limit == -1 && is_null($filter)) {
+            $query = $this->db->query($select);
+        } elseif ($limit == -1 && !is_null($filter)) {
+            $query = $this->db->query($select . ' WHERE ' . $filter[0] . ' LIKE "%' . $filter[1] . '%"');
         } else {
-            $query = $this->db->query('SELECT * FROM ' . $table . ' LIMIT ' . $limit);
+            $query = $this->db->query($select . ' LIMIT ' . $limit);
         }
         $rows = $query->getResultArray();
         $values = [];

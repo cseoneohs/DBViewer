@@ -20,8 +20,27 @@ $(document).ready(function () {
         paging: true,
         columnDefs: [{
                 targets: '_all',
-                render: DataTable.render.ellipsis(50)
-            }]
-                //columnDefs: [{ searchable: false, targets: '_all' }],
+                render: DataTable.render.ellipsis(50),
+            }],
+        //columnDefs: [{ searchable: false, targets: '_all' }],
+    });
+
+    let dataTableFilter = new DataTable('#data_table_filter', {
+        language: {
+            url: '../vendor/DataTables/fr-FR.json',
+        },
+        layout: {
+            topStart: {
+                buttons: ['copy', 'csv', 'excel'],
+            },
+        },
+        searching: true,
+        info: true,
+        ordering: false,
+        paging: true,
+        columnDefs: [{
+                targets: '_all',
+                render: DataTable.render.ellipsis(50),
+            }],
     });
 });

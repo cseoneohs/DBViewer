@@ -43,6 +43,17 @@ class Home extends BaseController {
         }
     }
 
+    public function filterTable() {
+        if (!$this->request->is('post') || $this->request->getPost('colFilter') == "" || $this->request->getPost('colValFilter') == "") {
+            return redirect()->route('home');
+        }
+        $table = htmlspecialchars($this->request->getPost('tableselected'));
+        $column = htmlspecialchars($this->request->getPost('colFilter'));
+        $valSearch = htmlspecialchars($this->request->getPost('colValFilter'));
+        $this->data['data'] = $this->dbModel->getData($table, -1, [$column, $valSearch]);
+        return view('datatableFilter', $this->data);
+    }
+
     public function export($param) {
         $filename = $_SESSION['table'];
         $file = WRITEPATH . '/files/' . $filename . '.xlsx';
@@ -91,14 +102,14 @@ class Home extends BaseController {
             for ($j = 0, $jen = count($tableColumns); $j < $jen; $j++) {
                 $columns[] = ['db' => $tableColumns[$j], 'dt' => $j];
             }
-            
+
             // SQL server connection information
             $sqlDetails = [
                 'user' => $_ENV['database.default.username'],
                 'pass' => $_ENV['database.default.password'],
                 'db' => $_SESSION['db'],
                 'host' => $_ENV['database.default.hostname'],
-                //'charset' => 'utf8' // Depending on your PHP and MySQL config, you may need this
+                    //'charset' => 'utf8' // Depending on your PHP and MySQL config, you may need this
             ];
             echo json_encode(
                     $this->ssp::simple($_POST, $sqlDetails, $table, $primaryKey, $columns)

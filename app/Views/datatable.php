@@ -41,7 +41,30 @@
     </div>
 </div>
 <div class="row">
-    <div class="col">
+    <div class="col-8">
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <form action="<?= base_url('home/filterTable') ?>" method="post"  class="row gy-2 gx-3 align-items-center">
+                <div class="col-auto">
+                    <select class="form-select" name="colFilter" id="colFilter">
+                        <option value="" selected>Colonne de recherche...</option>
+                        <?php
+                        foreach ($tableStruct as $column) {
+                            echo '<option value="' . $column["Field"] . '">' . $column["Field"] . '</option>';
+                        }
+                        ?>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <input class="form-control" type="text" name="colValFilter" id="colValFilter" placeholder="Valeur recherchée">
+                </div>
+                <input hidden type="text" name="tableselected" id="tableselected" value="<?= $tableselected ?>">
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-4">
         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
             <a class="btn btn-outline-primary me-md-2" href="<?= base_url('home/export/' . $tableselected) ?>" role="button" title="Télécharger vers un tableur"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-spreadsheet" viewBox="0 0 16 16">
                     <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v4h10V2a1 1 0 0 0-1-1zm9 6h-3v2h3zm0 3h-3v2h3zm0 3h-3v2h2a1 1 0 0 0 1-1zm-4 2v-2H6v2zm-4 0v-2H3v1a1 1 0 0 0 1 1zm-2-3h2v-2H3zm0-3h2V7H3zm3-2v2h3V7zm3 3H6v2h3z"/>

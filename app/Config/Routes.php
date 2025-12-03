@@ -12,3 +12,4 @@ $routes->add('home/displayDb/(:any)', 'Home::displayDb/$1');
 $routes->add('home/ajaxDatatable', 'Home::ajaxDatatable');
 $routes->add('home/export/(:any)', 'Home::export/$1');
 $routes->add('home/exportCSV/(:any)', 'Home::exportCSV/$1');
+$routes->add('home/filterTable', 'Home::filterTable');
