@@ -7,7 +7,7 @@
     <div class="col-6">
         <form method="post" accept-charset="utf-8">
             <div class="mb-3">
-                <label for="selectDatabase" class="form-label">Bases de données (<?= $_ENV['database.default.hostname'] ?>)</label>
+                <label for="selectDatabase" class="form-label">Bases de données (<?= $_ENV['database.default.hostname'] ?> - <?= $_ENV['database.default.server'] ?>)</label>
                 <select class="form-select" id="selectDatabase" name="selectDatabase">
                     <option></option>
                     <?php

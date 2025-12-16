@@ -27,6 +27,7 @@ app.baseURL = ''
 #--------------------------------------------------------------------
 
 database.default.hostname = localhost
+database.default.server = NOMDUSERVEUR
 #database.default.database = ci4
 database.default.username = root
 database.default.password = root
