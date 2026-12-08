@@ -22,6 +22,9 @@ class Home extends BaseController {
             return view('home', $this->data);
         }
         $this->data['dbselected'] = $this->request->getPost('selectDatabase');
+        if (strlen($this->data['dbselected']) == 0) {
+                 return view('home', $this->data);
+            }
         $this->data['datatable'] = $this->dbModel->getDatatables($this->data['dbselected']);
         return view('home', $this->data);
     }
